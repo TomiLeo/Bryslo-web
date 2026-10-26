@@ -13,22 +13,18 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://bryslo-web.vercel.app"),
+  alternates: {
+    canonical: "/",
+  },
   title: "Bryslo | Tvorba moderních webů na míru",
   description:
     "Tvorba moderních, rychlých a responzivních webových stránek na míru. Pomáháme firmám i jednotlivcům růst online a získávat zákazníky.",
-  keywords: [
-    "webdesign",
-    "vývoj webu",
-    "Next.js",
-    "moderní weby",
-    "Zlín",
-    "Česko",
-  ],
   openGraph: {
     title: "Bryslo | Tvorba moderních webů na míru",
     description:
       "Tvorba moderních, rychlých a responzivních webových stránek na míru. Pomáháme firmám i jednotlivcům růst online a získávat zákazníky.",
-    url: "https://bryslo-web.vercel.app",
+    url: "/",
     siteName: "Bryslo",
     locale: "cs_CZ",
     type: "website",
@@ -44,7 +40,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
+      lang="cs"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased scroll-smooth`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
