@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowUpRight, ExternalLink, X } from "lucide-react";
 
 interface Project {
@@ -115,20 +114,20 @@ export default function PortfolioSection() {
           <p className="eyebrow">Portfolio</p>
           <h2 className="heading">Ukázky mé práce</h2>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
-            <Link href="/ukazky/autoservis" className={cardStyle} aria-label="Prohlédnout ukázkový web autoservisu">
+            <a href="/motor-point/index.html" className={cardStyle} aria-label="Prohlédnout ukázkový web autoservisu">
               <span className="relative isolate flex aspect-video w-full flex-col justify-center overflow-hidden bg-black pl-[6%] text-white [container-type:inline-size]">
-                <Image src="/autoservis.webp" alt="" fill sizes={previewSizes}
+                <Image src="/motor-point/assets/brzdy.webp" alt="" fill sizes={previewSizes}
                   className="-z-20 object-cover object-[center_43%] transition-transform duration-500 motion-safe:group-hover:scale-105"/>
                 <span className="absolute inset-0 -z-10 bg-linear-to-r from-black/95 via-black/55 to-black/10"/>
                 <span className="text-[3.4cqw] font-black italic">MOTOR <span className="text-amber-400">POINT</span></span>
                 <span className="mt-[4cqw] text-[9cqw] leading-none font-extrabold tracking-tighter">
-                  Váš servis<br/>ve Zlíně<span className="text-amber-400">.</span>
+                  AUTOSERVIS<br/><span className="text-amber-400">VE ZLÍNĚ.</span>
                 </span>
               </span>
               <CardText category="Ukázkový koncept" title="Autoservis Motor Point"
-                description="Řidič hned vidí, kdy má dílna otevřeno, a rozklikne si podrobnosti o opravě, kterou potřebuje."
+                description="Řidič si prohlédne dílnu, zjistí orientační cenu opravy a vybere si termín předání vozu."
                 action="Otevřít ukázkový web" />
-            </Link>
+            </a>
             {PROJECTS.map((project) => (
               <button
                 key={project.id}

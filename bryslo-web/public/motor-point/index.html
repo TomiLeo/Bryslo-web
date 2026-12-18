@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101113">
+  <meta name="robots" content="noindex">
+  <title>Motor Point | Autoservis Zlín – Prštné</title>
+  <meta name="description" content="Ukázkový autoservis Motor Point ve Zlíně. Projděte si služby, orientační ceny a vyzkoušejte výběr termínu.">
+  <link rel="icon" href="assets/znak.svg">
+  <link rel="preload" href="assets/barlow0.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="motor.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="Clock3" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6h4"></path></symbol>
+<symbol id="MapPin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></symbol>
+<symbol id="CalendarDays" viewBox="0 0 24 24"><path d="M8 2v3"></path><path d="M16 2v3"></path><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18"></path><path d="M8 13h.01"></path><path d="M12 13h.01"></path><path d="M16 13h.01"></path><path d="M8 17h.01"></path><path d="M12 17h.01"></path><path d="M16 17h.01"></path></symbol>
+<symbol id="Menu" viewBox="0 0 24 24"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></symbol>
+<symbol id="X" viewBox="0 0 24 24"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></symbol>
+<symbol id="Phone" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></symbol>
+<symbol id="ChevronLeft" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"></path></symbol>
+<symbol id="ChevronRight" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></symbol>
+<symbol id="Plus" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="M12 5v14"></path></symbol>
+<symbol id="ZoomIn" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line><line x1="11" x2="11" y1="8" y2="14"></line><line x1="8" x2="14" y1="11" y2="11"></line></symbol>
+<symbol id="Gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></symbol>
+<symbol id="Disc3" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M6 12c0-1.7.7-3.2 1.8-4.2"></path><circle cx="12" cy="12" r="2"></circle><path d="M18 12c0 1.7-.7 3.2-1.8 4.2"></path></symbol>
+<symbol id="Droplets" viewBox="0 0 24 24"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"></path><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"></path></symbol>
+<symbol id="Snowflake" viewBox="0 0 24 24"><path d="m10 20-1.25-2.5L6 18"></path><path d="M10 4 8.75 6.5 6 6"></path><path d="m14 20 1.25-2.5L18 18"></path><path d="m14 4 1.25 2.5L18 6"></path><path d="m17 21-3-6h-4"></path><path d="m17 3-3 6 1.5 3"></path><path d="M2 12h6.5L10 9"></path><path d="m20 10-1.5 2 1.5 2"></path><path d="M22 12h-6.5L14 15"></path><path d="m4 10 1.5 2L4 14"></path><path d="m7 21 3-6-1.5-3"></path><path d="m7 3 3 6h4"></path></symbol>
+<symbol id="Wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"></path></symbol>
+<symbol id="CircleDot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="12" r="10"></circle></symbol>
+<symbol id="Copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></symbol>
+<symbol id="Check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></symbol>
+<symbol id="Map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"></path><path d="M15 5.764v15"></path><path d="M9 3.236v15"></path></symbol>
+<symbol id="ClipboardList" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="M12 11h4"></path><path d="M12 16h4"></path><path d="M8 11h.01"></path><path d="M8 16h.01"></path></symbol>
+<symbol id="ChevronDown" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></symbol>
+</svg>
+<a class="skip" href="#obsah">Přejít na obsah</a>
+<header>
+  <div class="wrap bar">
+    <a href="#uvod" class="brand" aria-label="Motor Point, úvod"><span class="mark" aria-hidden="true"></span>MOTOR<span>POINT</span></a>
+    <nav id="menu" aria-label="Hlavní navigace">
+      <a href="#uvod">Úvod</a>
+      <a href="#sluzby">Služby a ceny</a>
+      <a href="#dilna">Naše dílna</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a class="button" href="#objednani"><svg class="icon" aria-hidden="true"><use href="#CalendarDays"/></svg> Objednat servis</a>
+    <button class="toggle" aria-expanded="false" aria-controls="menu" aria-label="Otevřít navigaci"><svg class="icon" aria-hidden="true"><use href="#Menu"/></svg><svg class="icon" aria-hidden="true"><use href="#X"/></svg></button>
+  </div>
+</header>
+<main id="obsah">
+  <section id="uvod" aria-labelledby="titulek">
+    <div class="cover">
+      <img class="active" src="assets/brzdy.webp" alt="Mechanik pracuje na brzdách zvednutého vozu" fetchpriority="high">
+      <img src="assets/dilna.webp" alt="Pohled do dílny se zvedákem" aria-hidden="true">
+      <img src="assets/oprava.webp" alt="Utahování šroubů předního kola" aria-hidden="true">
+    </div>
+    <div class="wrap intro">
+      <div class="label">Zlín &nbsp; / &nbsp; Prštné</div>
+      <h1 id="titulek">Autoservis<br><em>ve Zlíně.</em></h1>
+      <p>Od výměny oleje po opravu brzd. Nejdřív vám řekneme, co je potřeba opravit a kolik to bude stát.</p>
+      <div class="actions">
+        <a class="button" href="#objednani"><svg class="icon" aria-hidden="true"><use href="#CalendarDays"/></svg> Vybrat termín</a>
+        <a class="button outline" href="#sluzby">Služby a ceny</a>
+      </div>
+      <div class="hours"><svg class="icon" aria-hidden="true"><use href="#Clock3"/></svg> Po–Pá &nbsp; 7.00–17.00</div>
+      <div class="slider" aria-label="Fotografie servisu" role="group">
+        <span class="bars" aria-hidden="true"><b class="active"></b><b></b><b></b></span>
+        <button aria-label="Předchozí fotografie"><svg class="icon" aria-hidden="true"><use href="#ChevronLeft"/></svg></button>
+        <button aria-label="Další fotografie"><svg class="icon" aria-hidden="true"><use href="#ChevronRight"/></svg></button>
+        <span role="status" class="sr"></span>
+      </div>
+    </div>
+  </section>
+  <section class="section wrap" id="sluzby">
+    <div class="label">Služby a ceny</div>
+    <div class="title-row">
+      <h2>Co pro vás <em>uděláme</em></h2>
+      <p>Ceny za práci jsou orientační a zahrnují DPH. Díly a náplně naceníme podle vašeho vozu.</p>
+    </div>
+    <div class="services">
+      <details>
+        <summary><svg class="icon" aria-hidden="true"><use href="#Gauge"/></svg><h3>Diagnostika vozu</h3><span>od&nbsp;590 Kč</span><svg class="icon" aria-hidden="true"><use href="#Plus"/></svg></summary>
+        <p>Přečteme chybové kódy, zkontrolujeme živá data a vysvětlíme vám, co znamená kontrolka na palubní desce.</p>
+        <a href="#objednani" data-service="Diagnostika vozu">Vybrat termín pro tuto službu</a>
+      </details>
+      <details>
+        <summary><svg class="icon" aria-hidden="true"><use href="#Droplets"/></svg><h3>Olej a filtry</h3><span>od&nbsp;790 Kč</span><svg class="icon" aria-hidden="true"><use href="#Plus"/></svg></summary>
+        <p>Vyměníme motorový olej a olejový filtr podle specifikace výrobce. Podle nájezdu prověříme i vzduchový a kabinový filtr.</p>
+        <a href="#objednani" data-service="Olej a filtry">Vybrat termín pro tuto službu</a>
+      </details>
+      <details>
+        <summary><svg class="icon" aria-hidden="true"><use href="#Disc3"/></svg><h3>Brzdy</h3><span>od&nbsp;1 200 Kč</span><svg class="icon" aria-hidden="true"><use href="#Plus"/></svg></summary>
+        <p>Změříme tloušťku kotoučů a zkontrolujeme destičky i brzdovou kapalinu. Cena platí pro výměnu destiček na jedné nápravě.</p>
+        <a href="#objednani" data-service="Brzdy">Vybrat termín pro tuto službu</a>
+      </details>
+      <details>
+        <summary><svg class="icon" aria-hidden="true"><use href="#CircleDot"/></svg><h3>Pneuservis</h3><span>od&nbsp;890 Kč</span><svg class="icon" aria-hidden="true"><use href="#Plus"/></svg></summary>
+        <p>Přezujeme všechna čtyři kola, vyvážíme je a zkontrolujeme tlak. Cena závisí na rozměru pneumatik a typu disků.</p>
+        <a href="#objednani" data-service="Pneuservis">Vybrat termín pro tuto službu</a>
+      </details>
+      <details>
+        <summary><svg class="icon" aria-hidden="true"><use href="#Snowflake"/></svg><h3>Klimatizace</h3><span>od&nbsp;690 Kč</span><svg class="icon" aria-hidden="true"><use href="#Plus"/></svg></summary>
+        <p>Prověříme funkci klimatizace a těsnost okruhu. Podle typu soustavy doplníme správné chladivo.</p>
+        <a href="#objednani" data-service="Klimatizace">Vybrat termín pro tuto službu</a>
+      </details>
+      <details>
+        <summary><svg class="icon" aria-hidden="true"><use href="#Wrench"/></svg><h3>Podvozek a řízení</h3><span>od&nbsp;490 Kč</span><svg class="icon" aria-hidden="true"><use href="#Plus"/></svg></summary>
+        <p>Hledáme příčinu klepání, vibrací nebo nerovnoměrného sjíždění pneumatik. Cena zahrnuje prohlídku podvozku na zvedáku.</p>
+        <a href="#objednani" data-service="Podvozek a řízení">Vybrat termín pro tuto službu</a>
+      </details>
+    </div>
+  </section>
+  <section class="section dark" id="dilna">
+    <div class="wrap">
+      <div class="label">Naše dílna</div>
+      <div class="title-row">
+        <h2>Uvnitř <em>Motor Pointu</em></h2>
+        <p>Auto s vámi převezme mechanik. Když během práce narazí na další závadu, nejdřív vám zavolá.</p>
+      </div>
+      <div class="gallery">
+        <button aria-label="Zvětšit fotografii – Dílna se zvedákem"><img loading="lazy" src="assets/dilna.webp" alt="Dílna se zvedákem"><svg class="icon" aria-hidden="true"><use href="#ZoomIn"/></svg></button>
+        <button aria-label="Zvětšit fotografii – Mechanik v dílně"><img loading="lazy" src="assets/mechanik.webp" alt="Mechanik v dílně"><svg class="icon" aria-hidden="true"><use href="#ZoomIn"/></svg></button>
+        <button aria-label="Zvětšit fotografii – Kontrola motorového prostoru"><img loading="lazy" src="assets/motor.webp" alt="Kontrola motorového prostoru"><svg class="icon" aria-hidden="true"><use href="#ZoomIn"/></svg></button>
+        <button aria-label="Zvětšit fotografii – Práce u ponku"><img loading="lazy" src="assets/prace.webp" alt="Práce u ponku"><span>+ 4 fotky</span></button>
+        <button aria-label="Zvětšit fotografii – Údržba kol"><img loading="lazy" src="assets/kola.webp" alt="Údržba kol"><svg class="icon" aria-hidden="true"><use href="#ZoomIn"/></svg></button>
+        <button aria-label="Zvětšit fotografii – Příprava náhradních dílů"><img loading="lazy" src="assets/tym.webp" alt="Příprava náhradních dílů"><svg class="icon" aria-hidden="true"><use href="#ZoomIn"/></svg></button>
+        <button aria-label="Zvětšit fotografii – Kontrola podvozku"><img loading="lazy" src="assets/zvedak.webp" alt="Kontrola podvozku"><svg class="icon" aria-hidden="true"><use href="#ZoomIn"/></svg></button>
+      </div>
+      <p class="note">Ilustrační fotografie pro ukázkový web Bryslo.</p>
+    </div>
+  </section>
+  <section class="section wrap booking" id="objednani">
+    <div>
+      <div class="label">Objednání do servisu</div>
+      <h2>Kdy se vám <br>to <em>hodí?</em></h2>
+      <p>Vyberte si pracovní den a část dne pro předání vozu. Do poznámky můžete napsat, co jste při jízdě zaznamenali.</p>
+      <p class="demo"><strong>Ukázka objednání</strong>Motor Point je fiktivní servis. Údaje zůstanou v prohlížeči a žádný termín se nezarezervuje.</p>
+    </div>
+    <form id="request" autocomplete="off">
+      <label>Služba
+        <select name="service" required>
+          <option value="">Vyberte službu</option>
+          <option>Diagnostika vozu</option>
+          <option>Olej a filtry</option>
+          <option>Brzdy</option>
+          <option>Pneuservis</option>
+          <option>Klimatizace</option>
+          <option>Podvozek a řízení</option>
+          <option>Jiná oprava nebo konzultace</option>
+        </select>
+      </label>
+      <label>Značka a model vozu
+        <input required name="car" maxlength="70" placeholder="Např. Škoda Octavia 1.6 TDI" pattern=".*\S.*">
+      </label>
+      <div class="pair">
+        <label>Preferovaný den<input type="date" name="date" required aria-describedby="kdy"></label>
+        <label>Čas předání<select name="time" required><option>7.00–10.00</option><option>10.00–13.00</option><option>13.00–16.00</option></select></label>
+      </div>
+      <small id="kdy">Od následujícího pracovního dne, pondělí až pátek.</small>
+      <label>Poznámka (nepovinná)
+        <textarea name="message" rows="3" maxlength="600" placeholder="Např. při brzdění se třese volant."></textarea>
+      </label>
+      <button class="button" type="submit" disabled><svg class="icon" aria-hidden="true"><use href="#ClipboardList"/></svg> Zobrazit poptávku</button>
+      <noscript>Pro vytvoření souhrnu povolte v prohlížeči JavaScript.</noscript>
+    </form>
+  </section>
+  <section id="kontakt" class="section dark">
+    <div class="wrap contact">
+      <div>
+        <div class="label">Kontakt</div>
+        <h2>Kde nás <em>najdete</em></h2>
+        <p><svg class="icon" aria-hidden="true"><use href="#MapPin"/></svg> Zlín – Prštné</p>
+        <p><svg class="icon" aria-hidden="true"><use href="#Clock3"/></svg> Pondělí až pátek &nbsp; 7.00–17.00</p>
+        <p class="note">Mapa ukazuje oblast fiktivního servisu. Pro dotazy k ukázkovému webu kontaktujte Tomáše z Brysla.</p>
+        <a class="button outline" href="tel:+420608231057"><svg class="icon" aria-hidden="true"><use href="#Phone"/></svg> Zavolat Bryslu</a>
+      </div>
+      <div class="map">
+        <button class="button" id="loadmap"><svg class="icon" aria-hidden="true"><use href="#Map"/></svg> Načíst mapu Prštného</button>
+        <small>Mapu poskytuje OpenStreetMap.</small>
+        <a href="https://www.openstreetmap.org/#map=15/49.2261/17.6307" target="_blank" rel="noopener noreferrer">Otevřít v mapách</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <a href="#uvod" class="brand" aria-label="Motor Point, úvod"><span class="mark" aria-hidden="true"></span>MOTOR<span>POINT</span></a>
+    <span>Ukázkový web fiktivního autoservisu od Brysla</span>
+    <a data-back href="https://bryslo-web.vercel.app/#portfolio">Zpět na Bryslo</a>
+  </div>
+</footer>
+<dialog id="lightbox" aria-label="Fotografie dílny">
+  <button class="close" aria-label="Zavřít galerii"><svg class="icon" aria-hidden="true"><use href="#X"/></svg></button>
+  <img alt="">
+  <div><button aria-label="Předchozí fotka"><svg class="icon" aria-hidden="true"><use href="#ChevronLeft"/></svg></button><span role="status"></span><button aria-label="Další fotka"><svg class="icon" aria-hidden="true"><use href="#ChevronRight"/></svg></button></div>
+</dialog>
+<dialog id="recap" aria-labelledby="recap-title">
+  <button class="close" aria-label="Zavřít souhrn"><svg class="icon" aria-hidden="true"><use href="#X"/></svg></button>
+  <h2 id="recap-title">Vaše poptávka</h2>
+  <p>Ukázkový souhrn bez odeslání a rezervace.</p>
+  <div class="output"></div>
+  <button class="button" id="copy"><svg class="icon" aria-hidden="true"><use href="#Copy"/></svg> Kopírovat poptávku</button>
+  <button id="edit">Upravit údaje</button>
+  <p role="status"></p>
+</dialog>
+</body>
+</html>
