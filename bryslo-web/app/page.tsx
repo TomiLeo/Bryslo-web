@@ -90,7 +90,7 @@ export default function Home() {
             <div className="divide-y divide-white/15">
               {[
                 ["Tvorba webu", "Jednorázově", "Návrh a vytvoření stránky pro mobil i počítač, přehled služeb, telefon, poptávkový formulář, základní nastavení pro vyhledávače a spuštění na doméně."],
-                ["Provoz a správa", "Ročně", "Doména, hosting a technická údržba za pevný roční poplatek. V nabídce přesně vyjmenuji, které úpravy obsahu cena zahrnuje."],
+                ["Provoz a správa", "Ročně", "Doména, hosting a technická údržba za pevný roční poplatek. Změnila se vám otevírací doba nebo ceník? Stačí mi napsat. Úpravy, které máme domluvené v rámci správy, udělám za vás. V nabídce přesně vyjmenuji, které úpravy obsahu cena zahrnuje."],
                 ["Funkce navíc", "Podle zadání", "Potřebujete rezervace, galerii nebo napojení na tabulku? Domluvíme se na podrobnostech a v nabídce uvidíte cenu každé funkce zvlášť."],
               ].map(([label, price, text]) => (
                 <div key={label} className="py-6 first:pt-0 last:pb-0">
