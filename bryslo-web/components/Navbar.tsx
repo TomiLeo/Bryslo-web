@@ -1,64 +1,59 @@
 "use client";
 
-import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { useRef, useState } from "react";
+import { Menu, Phone, X } from "lucide-react";
+import { COMPANY } from "@/lib/company";
+
+const links = [
+  ["#portfolio", "Ukázky"],
+  ["#vyhody", "Služby a cena"],
+  ["#jak-pracujeme", "Jak to probíhá"],
+  ["#o-mne", "O mně"],
+  ["#kontakt", "Kontakt"],
+];
 
 export default function Navbar() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 border-b border-[#27272a]/60 bg-[#09090b]/80 backdrop-blur-md">
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 sm:px-8">
-        <a href="#" className="group flex items-center gap-1.5 text-2xl font-bold tracking-tight text-white">
-          <span className="transition-all duration-300 hover:text-white hover:drop-shadow-[0_0_12px_rgba(225,29,72,0.8)]">Bryslo</span>
-          <span className="h-2 w-2 rounded-full bg-[#e11d48] transition-transform duration-300 group-hover:scale-125 animate-pulse" />
+    <header
+      className="sticky top-0 z-40 border-b border-white/10 bg-[#09090b]/95 backdrop-blur-md"
+      onBlur={event => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
+      onKeyDown={event => {
+        if (event.key === "Escape" && open) {
+          setOpen(false);
+          toggle.current?.focus();
+        }
+      }}
+    >
+      <div className="wrap flex h-17 items-center justify-between gap-4 lg:h-20">
+        <a className="wordmark" href="#obsah" onClick={() => setOpen(false)}>Bryslo</a>
+        <a className="ml-auto flex items-center gap-2 py-3 text-sm font-medium lg:hidden" href={COMPANY.phoneHref}>
+          <Phone size={16} aria-hidden /> Zavolat
         </a>
-
-        <nav className="hidden md:flex items-center gap-8 text-base lg:text-lg font-medium text-[#a1a1aa]">
-          <a href="#vyhody" className="transition-colors hover:text-white">Výhody</a>
-          <a href="#jak-pracujeme" className="transition-colors hover:text-white">Jak pracujeme</a>
-          <a href="#portfolio" className="transition-colors hover:text-white">Portfolio</a>
-          <a href="#kontakt" className="transition-colors hover:text-white">Kontakty</a>
-        </nav>
-
-        <div className="hidden md:flex items-center">
-          <a
-            href="#kontakt"
-            className="relative inline-flex items-center justify-center rounded-xl bg-[#be123c] px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-[#e11d48]/20 transition-all duration-300 hover:bg-[#9f1239] hover:shadow-xl hover:shadow-[#e11d48]/30 active:scale-95"
-          >
-            Nezávazná poptávka
-          </a>
-        </div>
-
         <button
-          type="button"
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden p-2 text-[#a1a1aa] hover:text-white focus:outline-none"
-          aria-label="Toggle navigation"
-          aria-expanded={mobileMenuOpen}
-          aria-controls="mobile-navigation"
+          type="button" ref={toggle} className="p-2.5 lg:hidden"
+          aria-label={open ? "Zavřít menu" : "Otevřít menu"}
+          aria-expanded={open} aria-controls="navigace" onClick={() => setOpen(!open)}
         >
-          {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          {open ? <X /> : <Menu />}
         </button>
-      </div>
-
-      {mobileMenuOpen && (
-        <div id="mobile-navigation" className="border-b border-[#27272a] bg-[#09090b]/95 px-6 py-6 md:hidden">
-          <nav className="flex flex-col gap-4 text-base font-medium text-[#a1a1aa]">
-            <a href="#vyhody" onClick={() => setMobileMenuOpen(false)} className="hover:text-white">Výhody</a>
-            <a href="#jak-pracujeme" onClick={() => setMobileMenuOpen(false)} className="hover:text-white">Jak pracujeme</a>
-            <a href="#portfolio" onClick={() => setMobileMenuOpen(false)} className="hover:text-white">Portfolio</a>
-            <a href="#kontakt" onClick={() => setMobileMenuOpen(false)} className="hover:text-white">Kontakty</a>
-            <a
-              href="#kontakt"
-              onClick={() => setMobileMenuOpen(false)}
-              className="mt-2 text-center rounded-xl bg-[#be123c] py-3 font-semibold text-white hover:bg-[#9f1239]"
-            >
-              Poptat web
+        <nav
+          id="navigace" aria-label="Hlavní navigace"
+          className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full max-h-[calc(100dvh-4.25rem)] flex-col overflow-y-auto border-b border-white/10 bg-zinc-950 px-6 py-4 lg:static lg:flex lg:max-h-none lg:flex-row lg:items-center lg:gap-8 lg:overflow-visible lg:border-0 lg:bg-transparent lg:p-0`}
+        >
+          {links.map(([href, label]) => (
+            <a key={href} href={href} onClick={() => setOpen(false)}
+              className="py-3 text-[15px] font-medium text-zinc-300 hover:text-white">
+              {label}
             </a>
-          </nav>
-        </div>
-      )}
+          ))}
+        </nav>
+        <a href="#kontakt" className="primary max-lg:hidden!">Poptat web</a>
+      </div>
     </header>
   );
 }
