@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowUpRight, ExternalLink, X } from "lucide-react";
+import { MOTOR_POINT_URL } from "@/lib/demo-sites";
 
 interface Project {
   id: string;
@@ -114,7 +115,7 @@ export default function PortfolioSection() {
           <p className="eyebrow">Portfolio</p>
           <h2 className="heading">Ukázky mé práce</h2>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
-            <a href="/motor-point/index.html" className={cardStyle} aria-label="Prohlédnout ukázkový web autoservisu">
+            <a href={MOTOR_POINT_URL} className={cardStyle} aria-label="Prohlédnout ukázkový web autoservisu">
               <span className="relative isolate flex aspect-video w-full flex-col justify-center overflow-hidden bg-black pl-[6%] text-white [container-type:inline-size]">
                 <Image src="/motor-point/assets/brzdy.webp" alt="" fill sizes={previewSizes}
                   className="-z-20 object-cover object-[center_43%] transition-transform duration-500 motion-safe:group-hover:scale-105"/>

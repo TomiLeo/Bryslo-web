@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { MOTOR_POINT_URL } from "./lib/demo-sites";
 
 const nextConfig: NextConfig = {
   turbopack: { root: __dirname },
@@ -6,7 +7,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [{
       source: "/ukazky/autoservis",
-      destination: "/motor-point/index.html",
+      destination: MOTOR_POINT_URL,
       permanent: false,
     }];
   },
