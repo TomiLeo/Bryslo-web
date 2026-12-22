@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ChevronDown, ExternalLink, X } from "lucide-react";
+import { ArrowUpRight, ExternalLink, X } from "lucide-react";
+import { MOTOR_POINT_URL } from "@/lib/demo-sites";
 
 interface Project {
   id: string;
@@ -13,33 +14,62 @@ interface Project {
   image: string;
   gallery: string[];
   liveUrl: string;
+  webLinkLabel?: string;
 }
+
+const MOTOR_POINT_ID = "motor-point";
 
 const PROJECTS: Project[] = [
   {
+    id: MOTOR_POINT_ID,
+    title: "Autoservis Motor Point",
+    category: "Ukázkový koncept",
+    description: "Řidič si prohlédne dílnu, zjistí orientační cenu opravy a vyzkouší si poptávku termínu.",
+    tags: ["Autoservis", "Ukázka poptávky termínu"],
+    image: "/motor-point/assets/brzdy.webp",
+    gallery: ["/motor-point-uvod.webp"],
+    liveUrl: MOTOR_POINT_URL,
+    webLinkLabel: "Jít na web",
+  },
+  {
     id: "technologicky-playground",
-    title: "Technologický Playground & Integrace",
-    category: "Bonusové funkce",
-    description: "Interaktivní testovací web demonstrující pokročilé funkce: Google Mapy, dynamické napojení na Google Sheets, rezervační kalendář, Lightbox fotogalerie a přepínání Dark/Light módu.",
-    tags: ["Bonusové funkce"],
+    title: "Rezervace, mapy a galerie",
+    category: "Ukázka funkcí",
+    description: "Zákazník si prohlédne fotky, najde provozovnu na mapě a vybere si termín v kalendáři.",
+    tags: ["Ukázka funkcí"],
     image: "/Bryslo_Playground.png",
     gallery: ["/Bryslo_Playground.png"],
     liveUrl: "https://bryslo-integrations-playground.vercel.app/",
   },
   {
     id: "apex-automation",
-    title: "Apex Automation – Robotické systémy",
+    title: "Apex Automation",
     category: "Automatizace",
-    description: "Futuristická dark-mode one-page prezentace pro dodavatele průmyslových a robotických technologií. Zaměřeno na bleskovou rychlost načtení, moderní vizuál a čistý kód.",
-    tags: ["One-Page", "Tech Dark UI", "Živá ukázka"],
+    description: "Zájemce si na jedné stránce projde nabídku robotických systémů a najde kontakt na dodavatele.",
+    tags: ["Průmysl", "Jednostránkový web"],
     image: "/Apex2.png",
     gallery: ["/Apex2.png"],
     liveUrl: "https://tomileo.github.io/Apex-Automations/",
   },
 ];
 
+const cardStyle = "group flex w-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#121215] text-left transition-colors hover:border-rose-400/60";
+const previewSizes = "(min-width: 1280px) 380px, (min-width: 768px) 31vw, 92vw";
+
+function CardText({ category, title, description, action }: Pick<Project, "category" | "title" | "description"> & { action: string }) {
+  return (
+    <span className="flex flex-1 flex-col items-start p-5 lg:p-6">
+      <span className="text-xs font-medium text-zinc-400">{category}</span>
+      <span className="mt-2 text-xl font-bold tracking-tight">{title}</span>
+      <span className="mt-3 mb-5 text-sm leading-relaxed text-zinc-300">{description}</span>
+      <span className="mt-auto flex items-center gap-1 text-sm font-semibold text-rose-300">
+        {action}<ArrowUpRight size={16}/>
+      </span>
+    </span>
+  );
+}
+
 export default function PortfolioSection() {
-  const [showAllProjects, setShowAllProjects] = useState(false);
   const [activeModalProject, setActiveModalProject] = useState<Project | null>(null);
   const [selectedGalleryIdx, setSelectedGalleryIdx] = useState(0);
   const modalRef = useRef<HTMLDivElement>(null);
@@ -94,72 +124,41 @@ export default function PortfolioSection() {
 
   return (
     <>
-      <section id="portfolio" className="relative z-10 py-24 border-t border-[#27272a]/60 bg-[#0c0c0e]">
-        <div className="mx-auto max-w-7xl px-6 sm:px-8">
-          <div className="text-center max-w-2xl mx-auto">
-            <p className="text-xs uppercase tracking-widest text-[#e11d48] font-bold">Portfolio</p>
-            <h2 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-white">
-              Ukázky mé práce
-            </h2>
-            <p className="mt-3 text-sm text-[#a1a1aa]">
-              Klikněte na projekt pro detailní náhled.
-            </p>
-          </div>
-
-          <div className="mt-16 flex flex-wrap justify-center gap-8">
-            {(showAllProjects ? PROJECTS : PROJECTS.slice(0, 2)).map((project) => (
+      <section id="portfolio" className="section bg-zinc-900/40">
+        <div className="wrap">
+          <p className="eyebrow">Portfolio</p>
+          <h2 className="heading">Ukázky mé práce</h2>
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
+            {PROJECTS.map((project) => (
               <button
                 key={project.id}
                 type="button"
                 onClick={(event) => openModal(project, event.currentTarget)}
                 aria-label={`Zobrazit detail projektu ${project.title}`}
-                className="group w-full max-w-lg cursor-pointer overflow-hidden rounded-2xl border border-[#27272a] bg-[#121215] text-left transition-all duration-300 hover:-translate-y-1.5 hover:border-[#e11d48]/60 shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e11d48] focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090b] md:w-[calc(50%-1rem)]"
+                aria-haspopup="dialog"
+                className={cardStyle}
               >
-                <span className="relative block h-64 sm:h-72 w-full overflow-hidden bg-black">
-                  <Image
-                    src={project.image}
-                    alt={`Náhled webu ${project.title}`}
-                    fill
-                    sizes="(min-width: 768px) 50vw, 100vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <span className="absolute inset-0 bg-gradient-to-t from-[#121215] via-transparent to-transparent opacity-80" />
-                </span>
-
-                <span className="block p-6 sm:p-8">
-                  <span className="mb-3 flex flex-wrap gap-2">
-                    {project.tags.map((tag) => (
-                      <span key={tag} className="rounded-md border border-[#27272a] bg-[#18181b] px-2.5 py-1 text-xs text-[#a1a1aa]">
-                        {tag}
-                      </span>
-                    ))}
+                {project.id === MOTOR_POINT_ID ? (
+                  <span className="relative isolate flex aspect-video w-full flex-col justify-center overflow-hidden bg-black pl-[6%] text-white [container-type:inline-size]">
+                    <Image src={project.image} alt="" fill sizes={previewSizes}
+                      className="-z-20 object-cover object-[center_43%] transition-transform duration-500 motion-safe:group-hover:scale-105"/>
+                    <span className="absolute inset-0 -z-10 bg-linear-to-r from-black/95 via-black/55 to-black/10"/>
+                    <span className="text-[3.4cqw] font-black italic">MOTOR <span className="text-amber-400">POINT</span></span>
+                    <span className="mt-[4cqw] text-[9cqw] leading-none font-extrabold tracking-tighter">
+                      AUTOSERVIS<br/><span className="text-amber-400">VE ZLÍNĚ.</span>
+                    </span>
                   </span>
-                  <span className="block text-xl font-bold text-white transition-colors group-hover:text-[#e11d48]">
-                    {project.title}
+                ) : (
+                  <span className="relative block aspect-video w-full overflow-hidden bg-black">
+                    <Image src={project.image} alt="" fill sizes={previewSizes}
+                      className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105" />
                   </span>
-                  <span className="mt-2 block text-sm text-[#a1a1aa] line-clamp-2">
-                    {project.description}
-                  </span>
-                </span>
+                )}
+                <CardText category={project.category} title={project.title}
+                  description={project.description} action="Zobrazit detail" />
               </button>
             ))}
           </div>
-
-          {PROJECTS.length > 2 && (
-            <div className="mt-12 text-center">
-              <button
-                type="button"
-                onClick={() => setShowAllProjects(!showAllProjects)}
-                className="inline-flex items-center gap-2 rounded-xl border border-[#27272a] bg-[#18181b] px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:border-[#3f3f46] hover:bg-[#27272a] active:scale-95"
-              >
-                <span>{showAllProjects ? "Skrýt další ukázky" : "Zobrazit více ukázek"}</span>
-                <ChevronDown
-                  size={18}
-                  className={`transition-transform duration-300 ${showAllProjects ? "rotate-180" : ""}`}
-                />
-              </button>
-            </div>
-          )}
         </div>
       </section>
 
@@ -188,7 +187,7 @@ export default function PortfolioSection() {
             </button>
 
             <div className="flex flex-wrap gap-2 mb-2">
-              <span className="rounded-md bg-[#e11d48]/10 text-[#e11d48] text-xs font-semibold px-2.5 py-1">
+              <span className="rounded-md bg-[#e11d48]/10 text-rose-400 text-xs font-semibold px-2.5 py-1">
                 {activeModalProject.category}
               </span>
             </div>
@@ -246,7 +245,7 @@ export default function PortfolioSection() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-xl bg-[#be123c] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#9f1239] transition-colors"
               >
-                <span>Otevřít aktivní web</span>
+                <span>{activeModalProject.webLinkLabel ?? "Prohlédnout živou ukázku"}</span>
                 <ExternalLink size={16} />
               </a>
             </div>
