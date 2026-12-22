@@ -14,9 +14,23 @@ interface Project {
   image: string;
   gallery: string[];
   liveUrl: string;
+  webLinkLabel?: string;
 }
 
+const MOTOR_POINT_ID = "motor-point";
+
 const PROJECTS: Project[] = [
+  {
+    id: MOTOR_POINT_ID,
+    title: "Autoservis Motor Point",
+    category: "Ukázkový koncept",
+    description: "Řidič si prohlédne dílnu, zjistí orientační cenu opravy a vyzkouší si poptávku termínu.",
+    tags: ["Autoservis", "Ukázka poptávky termínu"],
+    image: "/motor-point/assets/brzdy.webp",
+    gallery: ["/motor-point-nahled.webp"],
+    liveUrl: MOTOR_POINT_URL,
+    webLinkLabel: "Jít na web",
+  },
   {
     id: "technologicky-playground",
     title: "Rezervace, mapy a galerie",
@@ -115,32 +129,31 @@ export default function PortfolioSection() {
           <p className="eyebrow">Portfolio</p>
           <h2 className="heading">Ukázky mé práce</h2>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
-            <a href={MOTOR_POINT_URL} className={cardStyle} aria-label="Prohlédnout ukázkový web autoservisu">
-              <span className="relative isolate flex aspect-video w-full flex-col justify-center overflow-hidden bg-black pl-[6%] text-white [container-type:inline-size]">
-                <Image src="/motor-point/assets/brzdy.webp" alt="" fill sizes={previewSizes}
-                  className="-z-20 object-cover object-[center_43%] transition-transform duration-500 motion-safe:group-hover:scale-105"/>
-                <span className="absolute inset-0 -z-10 bg-linear-to-r from-black/95 via-black/55 to-black/10"/>
-                <span className="text-[3.4cqw] font-black italic">MOTOR <span className="text-amber-400">POINT</span></span>
-                <span className="mt-[4cqw] text-[9cqw] leading-none font-extrabold tracking-tighter">
-                  AUTOSERVIS<br/><span className="text-amber-400">VE ZLÍNĚ.</span>
-                </span>
-              </span>
-              <CardText category="Ukázkový koncept" title="Autoservis Motor Point"
-                description="Řidič si prohlédne dílnu, zjistí orientační cenu opravy a vybere si termín předání vozu."
-                action="Otevřít ukázkový web" />
-            </a>
             {PROJECTS.map((project) => (
               <button
                 key={project.id}
                 type="button"
                 onClick={(event) => openModal(project, event.currentTarget)}
                 aria-label={`Zobrazit detail projektu ${project.title}`}
+                aria-haspopup="dialog"
                 className={cardStyle}
               >
-                <span className="relative block aspect-video w-full overflow-hidden bg-black">
-                  <Image src={project.image} alt="" fill sizes={previewSizes}
-                    className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105" />
-                </span>
+                {project.id === MOTOR_POINT_ID ? (
+                  <span className="relative isolate flex aspect-video w-full flex-col justify-center overflow-hidden bg-black pl-[6%] text-white [container-type:inline-size]">
+                    <Image src={project.image} alt="" fill sizes={previewSizes}
+                      className="-z-20 object-cover object-[center_43%] transition-transform duration-500 motion-safe:group-hover:scale-105"/>
+                    <span className="absolute inset-0 -z-10 bg-linear-to-r from-black/95 via-black/55 to-black/10"/>
+                    <span className="text-[3.4cqw] font-black italic">MOTOR <span className="text-amber-400">POINT</span></span>
+                    <span className="mt-[4cqw] text-[9cqw] leading-none font-extrabold tracking-tighter">
+                      AUTOSERVIS<br/><span className="text-amber-400">VE ZLÍNĚ.</span>
+                    </span>
+                  </span>
+                ) : (
+                  <span className="relative block aspect-video w-full overflow-hidden bg-black">
+                    <Image src={project.image} alt="" fill sizes={previewSizes}
+                      className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105" />
+                  </span>
+                )}
                 <CardText category={project.category} title={project.title}
                   description={project.description} action="Zobrazit detail" />
               </button>
@@ -232,7 +245,7 @@ export default function PortfolioSection() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-xl bg-[#be123c] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#9f1239] transition-colors"
               >
-                <span>Prohlédnout živou ukázku</span>
+                <span>{activeModalProject.webLinkLabel ?? "Prohlédnout živou ukázku"}</span>
                 <ExternalLink size={16} />
               </a>
             </div>
