@@ -27,7 +27,7 @@ const PROJECTS: Project[] = [
     description: "Řidič si prohlédne dílnu, zjistí orientační cenu opravy a vyzkouší si poptávku termínu.",
     tags: ["Autoservis", "Ukázka poptávky termínu"],
     image: "/motor-point/assets/brzdy.webp",
-    gallery: ["/motor-point-nahled.webp"],
+    gallery: ["/motor-point-uvod.webp"],
     liveUrl: MOTOR_POINT_URL,
     webLinkLabel: "Jít na web",
   },
